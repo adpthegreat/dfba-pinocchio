@@ -1,0 +1,376 @@
+{
+  "version": "0.1.0",
+  "name": "dfba",
+  "instructions": [
+    {
+      "name": "Initialize",
+      "accounts": [
+        {
+          "name": "auctionState",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Auction state PDA"
+          ]
+        },
+        {
+          "name": "bidQueue",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Bid order queue PDA"
+          ]
+        },
+        {
+          "name": "askQueue",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Ask order queue PDA"
+          ]
+        },
+        {
+          "name": "authority",
+          "isMut": false,
+          "isSigner": true,
+          "docs": [
+            "Authority and fee payer"
+          ]
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "System program"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "batchInterval",
+          "type": "u64"
+        }
+      ],
+      "discriminant": {
+        "type": "u8",
+        "value": 0
+      }
+    },
+    {
+      "name": "PlaceOrder",
+      "accounts": [
+        {
+          "name": "orderPlacer",
+          "isMut": false,
+          "isSigner": true,
+          "docs": [
+            "Order placer"
+          ]
+        },
+        {
+          "name": "auctionState",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Auction state"
+          ]
+        },
+        {
+          "name": "bidQueue",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Bid order queue"
+          ]
+        },
+        {
+          "name": "askQueue",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Ask order queue"
+          ]
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "System program"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "placeOrderParams",
+          "type": {
+            "defined": "PlaceOrderParams"
+          }
+        }
+      ],
+      "discriminant": {
+        "type": "u8",
+        "value": 1
+      }
+    },
+    {
+      "name": "PlaceMultipleOrders",
+      "accounts": [
+        {
+          "name": "orderPlacer",
+          "isMut": false,
+          "isSigner": true,
+          "docs": [
+            "Order placer"
+          ]
+        },
+        {
+          "name": "auctionState",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Auction state"
+          ]
+        },
+        {
+          "name": "bidQueue",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Bid order queue"
+          ]
+        },
+        {
+          "name": "askQueue",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Ask order queue"
+          ]
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "System program"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "orders",
+          "type": {
+            "vec": {
+              "defined": "PlaceOrderParams"
+            }
+          }
+        }
+      ],
+      "discriminant": {
+        "type": "u8",
+        "value": 2
+      }
+    },
+    {
+      "name": "CancelAllOrders",
+      "accounts": [
+        {
+          "name": "owner",
+          "isMut": false,
+          "isSigner": true,
+          "docs": [
+            "Order owner"
+          ]
+        },
+        {
+          "name": "bidQueue",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Bid order queue"
+          ]
+        },
+        {
+          "name": "askQueue",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Ask order queue"
+          ]
+        }
+      ],
+      "args": [],
+      "discriminant": {
+        "type": "u8",
+        "value": 3
+      }
+    },
+    {
+      "name": "CancelAllAndPostNewOrders",
+      "accounts": [
+        {
+          "name": "orderPlacer",
+          "isMut": false,
+          "isSigner": true,
+          "docs": [
+            "Order placer"
+          ]
+        },
+        {
+          "name": "auctionState",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Auction state"
+          ]
+        },
+        {
+          "name": "bidQueue",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Bid order queue"
+          ]
+        },
+        {
+          "name": "askQueue",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Ask order queue"
+          ]
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "System program"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "orders",
+          "type": {
+            "vec": {
+              "defined": "PlaceOrderParams"
+            }
+          }
+        }
+      ],
+      "discriminant": {
+        "type": "u8",
+        "value": 4
+      }
+    },
+    {
+      "name": "InitializeResult",
+      "accounts": [
+        {
+          "name": "result",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Auction result PDA"
+          ]
+        },
+        {
+          "name": "payer",
+          "isMut": false,
+          "isSigner": true,
+          "docs": [
+            "Fee payer"
+          ]
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "System program"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "batchId",
+          "type": "u64"
+        }
+      ],
+      "discriminant": {
+        "type": "u8",
+        "value": 5
+      }
+    },
+    {
+      "name": "ExecuteBatch",
+      "accounts": [
+        {
+          "name": "auctionState",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Auction state"
+          ]
+        },
+        {
+          "name": "bidQueue",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Bid order queue"
+          ]
+        },
+        {
+          "name": "askQueue",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Ask order queue"
+          ]
+        },
+        {
+          "name": "result",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Auction result PDA"
+          ]
+        },
+        {
+          "name": "authority",
+          "isMut": false,
+          "isSigner": true,
+          "docs": [
+            "Authority"
+          ]
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "System program"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "batchId",
+          "type": "u64"
+        }
+      ],
+      "discriminant": {
+        "type": "u8",
+        "value": 6
+      }
+    }
+  ],
+  "metadata": {
+    "origin": "shank",
+    "address": "7bmPzyNe65Br7yR83KaewmatgrACQLwnaa4UzFjsVV3P"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "short_name": "Archer",
+  "name": "Archer - A MEV resistant auctions exchange on Solana",
+  "icons": [],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#000000",
+  "background_color": "#ffffff"
+}
